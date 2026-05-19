@@ -1,0 +1,28 @@
+from fastapi import APIRouter
+
+from app.api.routes import (
+    accounts,
+    items,
+    kyc,
+    login,
+    private,
+    transactions,
+    transfers,
+    users,
+    utils,
+)
+from app.core.config import settings
+
+api_router = APIRouter()
+api_router.include_router(login.router)
+api_router.include_router(users.router)
+api_router.include_router(utils.router)
+api_router.include_router(items.router)
+api_router.include_router(accounts.router)
+api_router.include_router(transfers.router)
+api_router.include_router(transactions.router)
+api_router.include_router(kyc.router)
+
+
+if settings.ENVIRONMENT == "local":
+    api_router.include_router(private.router)
